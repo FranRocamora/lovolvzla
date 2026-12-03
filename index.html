@@ -116,63 +116,38 @@
     .visual img[hidden]{display:none}
     .placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 .74rem var(--display);letter-spacing:.15em;color:var(--azul-acero);padding:20px}
 
-    /* 4.1 Historia cinematográfica: fotografías sin textos superpuestos.
-       Fundido cruzado sin parpadeos, con movimiento lento tipo Ken Burns.
-       La foto anterior permanece debajo hasta terminar la transición. */
-    .about-slideshow {
+    /* 4.1 Videos de "Impulsamos el futuro del campo":
+       fundido cruzado lento entre videos, acercamiento suave y loop continuo.
+       El video anterior queda debajo hasta terminar el fundido (sin pantallas negras). */
+    .about-videos {
       position: relative;
       isolation: isolate;
       overflow: hidden;
       background: var(--azul-acero);
     }
-    .about-slideshow .about-slide {
+    .about-videos .about-video {
       position: absolute;
       inset: 0;
-      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center;
       opacity: 0;
       z-index: 0;
-      transform: scale(1.075);
-      transform-origin: 50% 50%;
+      transform: scale(1.06);
       pointer-events: none;
-      transition:
-        opacity 1.35s ease-in-out,
-        transform 6.8s linear;
+      transition: opacity 1.8s ease-in-out, transform 9s linear;
       will-change: opacity, transform;
+      background: var(--azul-acero);
     }
-    /* Variación mínima del punto de acercamiento: movimiento natural y fluido. */
-    .about-slideshow .about-slide:nth-child(2n) { transform-origin: 54% 45%; }
-    .about-slideshow .about-slide:nth-child(3n) { transform-origin: 46% 55%; }
-    .about-slideshow .about-slide:nth-child(5),
-    .about-slideshow .about-slide:nth-child(6) { object-position: center 42%; }
-    .about-slideshow .about-slide.is-active {
-      opacity: 1;
-      z-index: 1;
-      transform: scale(1);
-    }
-    .about-slideshow .about-slide.is-preparing {
-      opacity: 0;
-      z-index: 2;
-      transform: scale(1.075);
-    }
-    .about-slideshow .about-slide.is-entering {
-      opacity: 1;
-      z-index: 2;
-      transform: scale(1);
-    }
-    .about-slideshow:hover .about-slide.is-active,
-    .about-slideshow:hover .about-slide.is-entering { transform: scale(1); }
-    .about-slideshow .about-slide[hidden] { display: none; }
-    /* Ninguna capa con letras, leyendas, nombres de archivo o controles. */
-    .about-slideshow .placeholder,
-    .about-slideshow .about-dots,
-    .about-slideshow .cinema-top,
-    .about-slideshow .cinema-bottom { display: none !important; }
+    .about-videos .about-video.is-active { opacity: 1; z-index: 1; transform: scale(1); }
+    .about-videos .about-video.is-leaving { opacity: 0; z-index: 2; transform: scale(1); transition: opacity 1.8s ease-in-out; }
+    /* Encuadre de cada video vertical dentro del recuadro */
+    .about-videos .about-video:nth-child(1) { object-position: center 38%; }
+    .about-videos .about-video:nth-child(6) { object-position: center 40%; }
+    .about-videos:hover .about-video { transform: scale(1); }
     @media (prefers-reduced-motion: reduce) {
-      .about-slideshow .about-slide { transition: none; transform: none !important; }
+      .about-videos .about-video { transition: none; transform: none !important; }
     }
 
     .about-content p{line-height:1.9}
@@ -751,14 +726,14 @@
     <!-- 16. NOSOTROS -->
     <section class="section" id="nosotros" aria-labelledby="aboutTitle">
       <div class="container about-grid">
-        <!-- Opción 1: historia cinematográfica SIN textos sobre las imágenes. -->
-        <div class="visual about-photo about-slideshow reveal" id="aboutSlideshow" role="region" aria-label="Fotografías de maquinaria LOVOL en movimiento cinematográfico">
-          <img class="about-slide is-active" src="FOTO_NOSOTROS_01.jpg" alt="Cosechadora LOVOL roja, vista lateral de la maquinaria." loading="eager" decoding="async" aria-hidden="false">
-          <img class="about-slide" src="FOTO_NOSOTROS_02.jpg" alt="Cosechadora LOVOL roja y blanca, vista lateral." loading="eager" decoding="async" aria-hidden="true">
-          <img class="about-slide" src="FOTO_NOSOTROS_03.jpg" alt="Cosechadora LOVOL roja vista desde el frente y el lateral." loading="eager" decoding="async" aria-hidden="true">
-          <img class="about-slide" src="FOTO_NOSOTROS_04.jpg" alt="Cosechadora LOVOL con cabezal para maíz, vista frontal." loading="eager" decoding="async" aria-hidden="true">
-          <img class="about-slide" src="FOTO_NOSOTROS_05.jpg" alt="Cosechadora LOVOL roja con cabezal para maíz, vista diagonal." loading="eager" decoding="async" aria-hidden="true">
-          <img class="about-slide" src="FOTO_NOSOTROS_06.jpeg" alt="Cosechadora LOVOL roja de perfil, con cabezal agrícola." loading="eager" decoding="async" aria-hidden="true">
+        <!-- Videos de maquinaria LOVOL: se reproducen uno tras otro con fundido suave, en loop. -->
+        <div class="visual about-photo about-videos reveal" id="aboutVideos" role="img" aria-label="Videos de tractores LOVOL de Agromaquinaria Latina">
+          <video class="about-video is-active" src="NOSOTROS_VIDEO_01.mp4" poster="NOSOTROS_VIDEO_01.jpg" muted playsinline preload="auto" aria-hidden="true" disablepictureinpicture></video>
+          <video class="about-video" src="NOSOTROS_VIDEO_02.mp4" poster="NOSOTROS_VIDEO_02.jpg" muted playsinline preload="auto" aria-hidden="true" disablepictureinpicture></video>
+          <video class="about-video" src="NOSOTROS_VIDEO_03.mp4" poster="NOSOTROS_VIDEO_03.jpg" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+          <video class="about-video" src="NOSOTROS_VIDEO_04.mp4" poster="NOSOTROS_VIDEO_04.jpg" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+          <video class="about-video" src="NOSOTROS_VIDEO_05.mp4" poster="NOSOTROS_VIDEO_05.jpg" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
+          <video class="about-video" src="NOSOTROS_VIDEO_06.mp4" poster="NOSOTROS_VIDEO_06.jpg" muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
         </div>
         <div class="reveal about-content">
           <span class="eyebrow"></span>
@@ -1171,117 +1146,68 @@
     }
 
 
-    /* 27.A Seis fotografías: fundido cinematográfico y movimiento lento.
-       Sin textos, sin puntos y sin pantallas vacías entre cambios. */
-    const aboutSlideshow = document.getElementById("aboutSlideshow");
-    if (aboutSlideshow) {
-      const slides = [...aboutSlideshow.querySelectorAll(".about-slide")];
-      let currentSlide = 0;
-      let slideshowTimer = null;
-      let slideshowInView = false;
-      let transitioning = false;
-      const slideInterval = 5800;
+    /* 27.A VIDEOS DE NOSOTROS: uno tras otro, fundido lento y loop continuo.
+       - Cada video se muestra al menos TIEMPO_MINIMO; si es más corto, queda quieto en su último cuadro
+         mientras el acercamiento suave continúa.
+       - Solo se reproduce cuando la sección está en pantalla (ahorra batería y datos).
+       - El siguiente video se precarga mientras se ve el actual. */
+    const aboutVideos = document.getElementById("aboutVideos");
+    if (aboutVideos) {
+      const clips = [...aboutVideos.querySelectorAll(".about-video")];
+      const FUNDIDO = 1800;        // duración del fundido (ms); igual que en el CSS
+      const TIEMPO_MINIMO = 4500;  // tiempo mínimo en pantalla de cada video (ms)
+      const VELOCIDAD = 0.85;      // un poco más lento: sensación tranquila
+      let actual = 0, temporizador = null, enPantalla = false, corriendo = false;
 
-      // No iniciar transiciones hacia imágenes que aún no han cargado.
-      slides.forEach(img => {
-        const markFailed = () => {
-          img.dataset.failed = "true";
-          img.hidden = true;
-          img.setAttribute("aria-hidden", "true");
-        };
-        img.addEventListener("error", markFailed);
-        if (img.complete && !img.naturalWidth) markFailed();
-      });
+      clips.forEach(v => { v.muted = true; v.defaultPlaybackRate = VELOCIDAD; v.playbackRate = VELOCIDAD; });
+      const reproducir = v => { v.playbackRate = VELOCIDAD; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+      const precargar = v => { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } };
+      const duracionEnPantalla = v => {
+        const d = isFinite(v.duration) && v.duration > 0 ? (v.duration / VELOCIDAD) * 1000 : TIEMPO_MINIMO;
+        return Math.max(d, TIEMPO_MINIMO);
+      };
 
-      const isReady = img =>
-        img.dataset.failed !== "true" && img.complete && img.naturalWidth > 0;
-
-      // Si la primera fotografía no existe, mostrar la primera disponible.
-      if (!isReady(slides[0])) {
-        const firstLoaded = slides.findIndex(isReady);
-        if (firstLoaded > 0) {
-          slides[0].classList.remove("is-active");
-          slides[0].setAttribute("aria-hidden", "true");
-          slides[firstLoaded].classList.add("is-active");
-          slides[firstLoaded].setAttribute("aria-hidden", "false");
-          currentSlide = firstLoaded;
-        }
+      function programarSiguiente() {
+        clearTimeout(temporizador);
+        const v = clips[actual];
+        const esperar = () => { temporizador = setTimeout(pasarAlSiguiente, Math.max(duracionEnPantalla(v) - FUNDIDO, 1200)); };
+        if (v.readyState >= 1) esperar(); else v.addEventListener("loadedmetadata", esperar, { once: true });
       }
-
-      function showNextCinematicSlide() {
-        if (slides.length < 2 || transitioning) return;
-
-        let next = (currentSlide + 1) % slides.length;
-        let checked = 0;
-        while (checked < slides.length && !isReady(slides[next])) {
-          next = (next + 1) % slides.length;
-          checked++;
-        }
-        if (checked >= slides.length || next === currentSlide) return;
-
-        const outgoing = slides[currentSlide];
-        const incoming = slides[next];
-        if (reducirMovimiento) {
-          incoming.classList.add("is-active");
-          outgoing.classList.remove("is-active");
-          outgoing.setAttribute("aria-hidden", "true");
-          incoming.setAttribute("aria-hidden", "false");
-          currentSlide = next;
-          return;
-        }
-
-        transitioning = true;
-        incoming.classList.add("is-preparing");
-        void incoming.offsetWidth; // Fijar el estado inicial antes del fundido.
-
-        let finished = false;
-        let backupTimer;
-        const finish = () => {
-          if (finished) return;
-          finished = true;
-          incoming.removeEventListener("transitionend", onFinish);
-          window.clearTimeout(backupTimer);
-          incoming.classList.add("is-active");
-          incoming.classList.remove("is-preparing", "is-entering");
-          outgoing.classList.remove("is-active");
-          outgoing.setAttribute("aria-hidden", "true");
-          incoming.setAttribute("aria-hidden", "false");
-          currentSlide = next;
-          transitioning = false;
-        };
-        const onFinish = event => {
-          if (event.target === incoming && event.propertyName === "opacity") finish();
-        };
-        incoming.addEventListener("transitionend", onFinish);
-        backupTimer = window.setTimeout(finish, 1600);
-        requestAnimationFrame(() => incoming.classList.add("is-entering"));
+      function pasarAlSiguiente() {
+        if (!corriendo) return;
+        const saliente = clips[actual];
+        actual = (actual + 1) % clips.length;
+        const entrante = clips[actual];
+        precargar(entrante);
+        try { entrante.currentTime = 0; } catch (e) {}
+        reproducir(entrante);
+        saliente.classList.add("is-leaving");
+        saliente.classList.remove("is-active");
+        entrante.classList.add("is-active");
+        setTimeout(() => { saliente.classList.remove("is-leaving"); saliente.pause(); }, FUNDIDO + 100);
+        precargar(clips[(actual + 1) % clips.length]);
+        programarSiguiente();
       }
-
-      function stopCinematicSlideshow() {
-        if (slideshowTimer !== null) {
-          window.clearInterval(slideshowTimer);
-          slideshowTimer = null;
-        }
+      function iniciar() {
+        if (corriendo || reducirMovimiento) return;
+        corriendo = true;
+        reproducir(clips[actual]);
+        precargar(clips[(actual + 1) % clips.length]);
+        programarSiguiente();
       }
-      function startCinematicSlideshow() {
-        stopCinematicSlideshow();
-        if (document.hidden || !slideshowInView || reducirMovimiento) return;
-        slideshowTimer = window.setInterval(showNextCinematicSlide, slideInterval);
+      function detener() {
+        corriendo = false;
+        clearTimeout(temporizador);
+        clips.forEach(v => v.pause());
       }
       if ("IntersectionObserver" in window) {
-        const inViewObserver = new IntersectionObserver(entries => {
-          slideshowInView = entries[0].isIntersecting;
-          if (slideshowInView) startCinematicSlideshow();
-          else stopCinematicSlideshow();
-        }, { threshold: 0.1 });
-        inViewObserver.observe(aboutSlideshow);
-      } else {
-        slideshowInView = true;
-        startCinematicSlideshow();
-      }
+        new IntersectionObserver(entries => {
+          enPantalla = entries[0].isIntersecting;
+          enPantalla && !document.hidden ? iniciar() : detener();
+        }, { threshold: 0.15 }).observe(aboutVideos);
+      } else { enPantalla = true; iniciar(); }
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopCinematicSlideshow();
-        else startCinematicSlideshow();
+        document.hidden ? detener() : (enPantalla && iniciar());
       });
     }
 
