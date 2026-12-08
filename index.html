@@ -292,7 +292,7 @@
     /* 5. Catálogo: exactamente 2 tractores */
     .catalog{background:var(--azul-hielo)}
     .catalog-intro{margin-bottom:48px}
-    .tractor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+    .tractor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
     .tractor-card{background:var(--blanco);border:1px solid var(--gris-claro);border-radius:4px;overflow:hidden;transition:transform .45s var(--suave),box-shadow .45s}
     .tractor-card:hover{transform:translateY(-8px);box-shadow:0 18px 45px color-mix(in srgb,var(--azul-acero) 20%,transparent)}
     .tractor-photo{height:315px}
@@ -383,7 +383,6 @@
 
     /* 12. Tablets */
     @media(max-width:1100px){
-      .tractor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .benefits{grid-template-columns:repeat(3,1fr)}
       .nav-links{gap:14px}
       .about-grid{gap:40px}
@@ -560,6 +559,12 @@
     .catalog .tractor-photo--50 .tractor-photo-trigger img,
     .catalog .tractor-photo--50:hover .tractor-photo-trigger img { width: 100%; height: 100%; object-fit: contain; object-position: center; transform: none; background: #fff; }
     @media (max-width:580px) { .catalog .tractor-photo.tractor-photo--50 { height: 320px; } }
+    /* AJUSTE TE 254 — mismo encuadre que los otros tractores. */
+    .catalog .tractor-photo.tractor-photo--25 { height: clamp(360px, 32vw, 440px); background: #fff; }
+    .catalog .tractor-photo--25 .tractor-photo-trigger { padding: 18px; overflow: hidden; background: #fff; }
+    .catalog .tractor-photo--25 .tractor-photo-trigger img,
+    .catalog .tractor-photo--25:hover .tractor-photo-trigger img { width: 100%; height: 100%; object-fit: contain; object-position: center; transform: none; background: #fff; }
+    @media (max-width:580px) { .catalog .tractor-photo.tractor-photo--25 { height: 320px; } }
     .photo-viewer-nav[hidden] { display: none; }
 
     /* ==========================================
@@ -663,6 +668,10 @@
     /* Enlace al catálogo de repuestos (sección Ventajas) */
     .benefit-link{display:inline-flex;gap:8px;align-items:center;margin-top:14px;color:var(--verde);font-size:.8rem;font-weight:700;transition:gap .25s}
     .benefit-link:hover{gap:14px}
+    /* Botones de cada tractor: Más información + Cotizar */
+    .tractor-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:22px}
+    .tractor-actions .detail-button{padding:0}
+    .tractor-actions .quote-button{min-height:46px;padding:12px 22px}
   </style>
 </head>
 
@@ -750,7 +759,7 @@
           <p>Nuestro compromiso es acercar maquinaria agrícola de alto rendimiento a productores venezolanos que buscan potencia, eficiencia y durabilidad.</p>
           <p>Queremos ayudarte a encontrar la maquinaria adecuada para que tu operación agrícola continúe creciendo.</p>
           <div class="stats" aria-label="Nuestra propuesta">
-            <div><div class="stat-number" data-target="3">3</div><p class="stat-label">Modelos disponibles</p></div>
+            <div><div class="stat-number" data-target="4">4</div><p class="stat-label">Modelos disponibles</p></div>
             <div><div class="stat-number" data-target="5">5</div><p class="stat-label">Aspectos clave</p></div>
             <div><div class="stat-number" data-target="1">1</div><p class="stat-label">Contacto directo</p></div>
           </div>
@@ -778,7 +787,10 @@
               <span class="tractor-category">Tractor agrícola</span>
               <h3>LOVOL — TD 1304</h3>
               <div class="specs"><span>Caballaje</span><strong>130 HP</strong></div>
-              <button class="detail-button" type="button" data-model="LOVOL TD 1304" data-power="130 HP">Más información <span aria-hidden="true">→</span></button>
+              <div class="tractor-actions">
+                <button class="detail-button" type="button" data-model="LOVOL TD 1304" data-power="130 HP">Más información <span aria-hidden="true">→</span></button>
+                <button class="button button-green quote-button" type="button" data-model="LOVOL TD 1304" data-power="130 HP">Cotizar <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"/></svg></button>
+              </div>
             </div>
           </article>
           <article class="tractor-card reveal">
@@ -792,7 +804,10 @@
               <span class="tractor-category">Tractor agrícola</span>
               <h3>LOVOL — TD 904</h3>
               <div class="specs"><span>Caballaje</span><strong>90 HP</strong></div>
-              <button class="detail-button" type="button" data-model="LOVOL TD 904" data-power="90 HP">Más información <span aria-hidden="true">→</span></button>
+              <div class="tractor-actions">
+                <button class="detail-button" type="button" data-model="LOVOL TD 904" data-power="90 HP">Más información <span aria-hidden="true">→</span></button>
+                <button class="button button-green quote-button" type="button" data-model="LOVOL TD 904" data-power="90 HP">Cotizar <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"/></svg></button>
+              </div>
             </div>
           </article>
           <article class="tractor-card reveal">
@@ -806,11 +821,31 @@
               <span class="tractor-category">Tractor agrícola</span>
               <h3>LOVOL — TB 504</h3>
               <div class="specs"><span>Caballaje</span><strong>50 HP</strong></div>
-              <button class="detail-button" type="button" data-model="LOVOL TB 504" data-power="50 HP">Más información <span aria-hidden="true">→</span></button>
+              <div class="tractor-actions">
+                <button class="detail-button" type="button" data-model="LOVOL TB 504" data-power="50 HP">Más información <span aria-hidden="true">→</span></button>
+                <button class="button button-green quote-button" type="button" data-model="LOVOL TB 504" data-power="50 HP">Cotizar <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"/></svg></button>
+              </div>
+            </div>
+          </article>
+          <article class="tractor-card reveal">
+            <!-- Foto principal del tractor de 25 HP: al pulsar, se amplía -->
+            <div class="visual tractor-photo tractor-photo--25">
+              <button class="tractor-photo-trigger" id="openTractor25Photos" type="button" aria-label="Ver fotografía ampliada del tractor LOVOL TE 254 de 25 HP">
+                <img src="TRACTOR_25_01.jpg" alt="Tractor LOVOL TE 254 de 25 HP azul con techo parasol, vista de tres cuartos" loading="lazy" decoding="async" width="1204" height="1004">
+              </button>
+            </div>
+            <div class="tractor-info">
+              <span class="tractor-category">Tractor agrícola</span>
+              <h3>LOVOL — TE 254</h3>
+              <div class="specs"><span>Caballaje</span><strong>25 HP</strong></div>
+              <div class="tractor-actions">
+                <button class="detail-button" type="button" data-model="LOVOL TE 254" data-power="25 HP">Más información <span aria-hidden="true">→</span></button>
+                <button class="button button-green quote-button" type="button" data-model="LOVOL TE 254" data-power="25 HP">Cotizar <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"/></svg></button>
+              </div>
             </div>
           </article>
         </div>
-        <p class="catalog-note">Conoce nuestros tractores LOVOL TD 1304 de 130 HP, TD 904 de 90 HP y TB 504 de 50 HP. Consulta sus especificaciones y disponibilidad con nuestro equipo.</p>
+        <p class="catalog-note">Conoce nuestros tractores LOVOL TD 1304 de 130 HP, TD 904 de 90 HP, TB 504 de 50 HP y TE 254 de 25 HP. Consulta sus especificaciones y disponibilidad con nuestro equipo.</p>
         <div style="text-align:center;margin-top:35px"><a class="button button-green" href="#contacto">Solicitar catálogo completo <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"/></svg></a></div>
       </div>
     </section>
@@ -1008,7 +1043,7 @@
           <form id="contactForm">
             <div class="form-group"><label for="nombre">Nombre completo *</label><input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" placeholder="Tu nombre" required></div>
             <div class="form-group"><label for="telefono">Número de teléfono *</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="35" placeholder="+58 412 000 0000" required></div>
-            <div class="form-group"><label for="modelo">Tractor de interés</label><select id="modelo" name="modelo"><option value="Asesoría general">Seleccionar una opción</option><option value="LOVOL TD 1304 (130 HP)">LOVOL TD 1304 — 130 HP</option><option value="LOVOL TD 904 (90 HP)">LOVOL TD 904 — 90 HP</option><option value="LOVOL TB 504 (50 HP)">LOVOL TB 504 — 50 HP</option><option value="Accesorios / implementos">Accesorios / implementos</option><option value="Otro modelo">Otro modelo</option></select></div>
+            <div class="form-group"><label for="modelo">Tractor de interés</label><select id="modelo" name="modelo"><option value="Asesoría general">Seleccionar una opción</option><option value="LOVOL TD 1304 (130 HP)">LOVOL TD 1304 — 130 HP</option><option value="LOVOL TD 904 (90 HP)">LOVOL TD 904 — 90 HP</option><option value="LOVOL TB 504 (50 HP)">LOVOL TB 504 — 50 HP</option><option value="LOVOL TE 254 (25 HP)">LOVOL TE 254 — 25 HP</option><option value="Accesorios / implementos">Accesorios / implementos</option><option value="Otro modelo">Otro modelo</option></select></div>
             <div class="form-group"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" maxlength="1000" placeholder="Cuéntanos qué tractor necesitas..."></textarea></div>
             <button class="button button-green" type="submit">Enviar por WhatsApp <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"/></svg></button>
           </form>
@@ -1280,6 +1315,12 @@
         photos: [
           { src: "TRACTOR_50_01.jpg", alt: "Tractor LOVOL TB 504 con cabina, vista de tres cuartos", zoom: 1 }
         ]
+      },
+      "LOVOL TE 254": {
+        title: "TE 254",
+        photos: [
+          { src: "TRACTOR_25_01.jpg", alt: "Tractor LOVOL TE 254 con techo parasol, vista de tres cuartos", zoom: 1 }
+        ]
       }
     };
     let tractor130Photos = tractorGalleries["LOVOL TD 1304"].photos;
@@ -1358,6 +1399,7 @@
     document.getElementById("openTractor130Photos").addEventListener("click", () => openTractor130Viewer("LOVOL TD 1304"));
     document.getElementById("openTractor90Photos").addEventListener("click", () => openTractor130Viewer("LOVOL TD 904"));
     document.getElementById("openTractor50Photos").addEventListener("click", () => openTractor130Viewer("LOVOL TB 504"));
+    document.getElementById("openTractor25Photos").addEventListener("click", () => openTractor130Viewer("LOVOL TE 254"));
     tractor130Close.addEventListener("click", closeTractor130Viewer);
     document.getElementById("tractor130Prev").addEventListener("click", () => selectTractor130Photo(tractor130PhotoIndex - 1));
     document.getElementById("tractor130Next").addEventListener("click", () => selectTractor130Photo(tractor130PhotoIndex + 1));
@@ -1406,6 +1448,14 @@
         paginas: [
           { src: "FICHA_TB504_01.jpg", alt: "Ficha técnica del LOVOL TB 504: página 1, portada de la serie B y equipamiento" },
           { src: "FICHA_TB504_02.jpg", alt: "Ficha técnica del LOVOL TB 504: página 2, características clave e información del producto" }
+        ]
+      },
+      "LOVOL TE 254": {
+        titulo: "Ficha técnica · TE 254",
+        pdf: "TE254.pdf",
+        paginas: [
+          { src: "FICHA_TE254_01.jpg", alt: "Ficha técnica del LOVOL TE 254: página 1, portada y características de la serie E" },
+          { src: "FICHA_TE254_02.jpg", alt: "Ficha técnica del LOVOL TE 254: página 2, características principales y tabla de especificaciones" }
         ]
       }
     };
@@ -1517,6 +1567,11 @@
       if (e.shiftKey && document.activeElement === focos[0]) { e.preventDefault(); focos[focos.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === focos[focos.length - 1]) { e.preventDefault(); focos[0].focus(); }
     });
+
+    /* 28.A BOTÓN COTIZAR DE CADA TRACTOR: abre WhatsApp con el modelo */
+    document.querySelectorAll(".quote-button").forEach(boton => boton.addEventListener("click", () => {
+      abrirWhatsApp("Hola, quiero cotizar el tractor " + boton.dataset.model + " de " + boton.dataset.power + ". ¿Me pueden dar precio y disponibilidad?");
+    }));
 
     /* 28.B ACCESORIOS: filtros por categoría y cotización por WhatsApp */
     const filterChips = document.querySelectorAll(".filter-chip");
