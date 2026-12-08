@@ -292,7 +292,7 @@
     /* 5. Catálogo: exactamente 2 tractores */
     .catalog{background:var(--azul-hielo)}
     .catalog-intro{margin-bottom:48px}
-    .tractor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+    .tractor-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
     .tractor-card{background:var(--blanco);border:1px solid var(--gris-claro);border-radius:4px;overflow:hidden;transition:transform .45s var(--suave),box-shadow .45s}
     .tractor-card:hover{transform:translateY(-8px);box-shadow:0 18px 45px color-mix(in srgb,var(--azul-acero) 20%,transparent)}
     .tractor-photo{height:315px}
@@ -383,6 +383,7 @@
 
     /* 12. Tablets */
     @media(max-width:1100px){
+      .tractor-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .benefits{grid-template-columns:repeat(3,1fr)}
       .nav-links{gap:14px}
       .about-grid{gap:40px}
@@ -553,6 +554,13 @@
     @media (max-width:580px) {
       .catalog .tractor-photo.tractor-photo--90 { height: 320px; }
     }
+    /* AJUSTE TB 504 — mismo encuadre que los otros tractores. */
+    .catalog .tractor-photo.tractor-photo--50 { height: clamp(360px, 32vw, 440px); background: #fff; }
+    .catalog .tractor-photo--50 .tractor-photo-trigger { padding: 18px; overflow: hidden; background: #fff; }
+    .catalog .tractor-photo--50 .tractor-photo-trigger img,
+    .catalog .tractor-photo--50:hover .tractor-photo-trigger img { width: 100%; height: 100%; object-fit: contain; object-position: center; transform: none; background: #fff; }
+    @media (max-width:580px) { .catalog .tractor-photo.tractor-photo--50 { height: 320px; } }
+    .photo-viewer-nav[hidden] { display: none; }
 
     /* ==========================================
        ACCESORIOS E IMPLEMENTOS
@@ -742,7 +750,7 @@
           <p>Nuestro compromiso es acercar maquinaria agrícola de alto rendimiento a productores venezolanos que buscan potencia, eficiencia y durabilidad.</p>
           <p>Queremos ayudarte a encontrar la maquinaria adecuada para que tu operación agrícola continúe creciendo.</p>
           <div class="stats" aria-label="Nuestra propuesta">
-            <div><div class="stat-number" data-target="2">2</div><p class="stat-label">Modelos disponibles</p></div>
+            <div><div class="stat-number" data-target="3">3</div><p class="stat-label">Modelos disponibles</p></div>
             <div><div class="stat-number" data-target="5">5</div><p class="stat-label">Aspectos clave</p></div>
             <div><div class="stat-number" data-target="1">1</div><p class="stat-label">Contacto directo</p></div>
           </div>
@@ -750,7 +758,7 @@
       </div>
     </section>
 
-    <!-- 17. CATÁLOGO: DOS TARJETAS ÚNICAMENTE -->
+    <!-- 17. CATÁLOGO DE TRACTORES -->
     <section class="section catalog" id="tractores" aria-labelledby="catalogTitle">
       <div class="container">
         <div class="catalog-intro reveal">
@@ -787,8 +795,22 @@
               <button class="detail-button" type="button" data-model="LOVOL TD 904" data-power="90 HP">Más información <span aria-hidden="true">→</span></button>
             </div>
           </article>
+          <article class="tractor-card reveal">
+            <!-- Foto principal del tractor de 50 HP: al pulsar, se amplía -->
+            <div class="visual tractor-photo tractor-photo--50">
+              <button class="tractor-photo-trigger" id="openTractor50Photos" type="button" aria-label="Ver fotografía ampliada del tractor LOVOL TB 504 de 50 HP">
+                <img src="TRACTOR_50_01.jpg" alt="Tractor LOVOL TB 504 de 50 HP azul con cabina, vista de tres cuartos" loading="lazy" decoding="async" width="643" height="543">
+              </button>
+            </div>
+            <div class="tractor-info">
+              <span class="tractor-category">Tractor agrícola</span>
+              <h3>LOVOL — TB 504</h3>
+              <div class="specs"><span>Caballaje</span><strong>50 HP</strong></div>
+              <button class="detail-button" type="button" data-model="LOVOL TB 504" data-power="50 HP">Más información <span aria-hidden="true">→</span></button>
+            </div>
+          </article>
         </div>
-        <p class="catalog-note">Conoce nuestros tractores LOVOL TD 1304 de 130 HP y TD 904 de 90 HP. Consulta sus especificaciones y disponibilidad con nuestro equipo.</p>
+        <p class="catalog-note">Conoce nuestros tractores LOVOL TD 1304 de 130 HP, TD 904 de 90 HP y TB 504 de 50 HP. Consulta sus especificaciones y disponibilidad con nuestro equipo.</p>
         <div style="text-align:center;margin-top:35px"><a class="button button-green" href="#contacto">Solicitar catálogo completo <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"/></svg></a></div>
       </div>
     </section>
@@ -986,7 +1008,7 @@
           <form id="contactForm">
             <div class="form-group"><label for="nombre">Nombre completo *</label><input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="100" placeholder="Tu nombre" required></div>
             <div class="form-group"><label for="telefono">Número de teléfono *</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="35" placeholder="+58 412 000 0000" required></div>
-            <div class="form-group"><label for="modelo">Tractor de interés</label><select id="modelo" name="modelo"><option value="Asesoría general">Seleccionar una opción</option><option value="LOVOL TD 1304 (130 HP)">LOVOL TD 1304 — 130 HP</option><option value="LOVOL TD 904 (90 HP)">LOVOL TD 904 — 90 HP</option><option value="Accesorios / implementos">Accesorios / implementos</option><option value="Otro modelo">Otro modelo</option></select></div>
+            <div class="form-group"><label for="modelo">Tractor de interés</label><select id="modelo" name="modelo"><option value="Asesoría general">Seleccionar una opción</option><option value="LOVOL TD 1304 (130 HP)">LOVOL TD 1304 — 130 HP</option><option value="LOVOL TD 904 (90 HP)">LOVOL TD 904 — 90 HP</option><option value="LOVOL TB 504 (50 HP)">LOVOL TB 504 — 50 HP</option><option value="Accesorios / implementos">Accesorios / implementos</option><option value="Otro modelo">Otro modelo</option></select></div>
             <div class="form-group"><label for="mensaje">Mensaje</label><textarea id="mensaje" name="mensaje" maxlength="1000" placeholder="Cuéntanos qué tractor necesitas..."></textarea></div>
             <button class="button button-green" type="submit">Enviar por WhatsApp <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"/></svg></button>
           </form>
@@ -1252,6 +1274,12 @@
           { src: "TRACTOR_90_03.jpg", alt: "Tractor LOVOL TD 904, vista posterior", zoom: 1 },
           { src: "TRACTOR_90_04.jpg", alt: "Tractor LOVOL TD 904, vista frontal en diagonal", zoom: 1 }
         ]
+      },
+      "LOVOL TB 504": {
+        title: "TB 504",
+        photos: [
+          { src: "TRACTOR_50_01.jpg", alt: "Tractor LOVOL TB 504 con cabina, vista de tres cuartos", zoom: 1 }
+        ]
       }
     };
     let tractor130Photos = tractorGalleries["LOVOL TD 1304"].photos;
@@ -1302,6 +1330,10 @@
       const gallery = tractorGalleries[model] || tractorGalleries["LOVOL TD 1304"];
       tractor130Photos = gallery.photos;
       tractor130ViewerTitle.textContent = gallery.title;
+      // Si el tractor tiene una sola foto, se ocultan las flechas.
+      const variasFotos = gallery.photos.length > 1;
+      document.getElementById("tractor130Prev").hidden = !variasFotos;
+      document.getElementById("tractor130Next").hidden = !variasFotos;
       // Muestra de inmediato la primera foto del modelo elegido (sin restos del otro tractor).
       tractor130Image.src = gallery.photos[0].src;
       tractor130Image.alt = gallery.photos[0].alt;
@@ -1325,6 +1357,7 @@
 
     document.getElementById("openTractor130Photos").addEventListener("click", () => openTractor130Viewer("LOVOL TD 1304"));
     document.getElementById("openTractor90Photos").addEventListener("click", () => openTractor130Viewer("LOVOL TD 904"));
+    document.getElementById("openTractor50Photos").addEventListener("click", () => openTractor130Viewer("LOVOL TB 504"));
     tractor130Close.addEventListener("click", closeTractor130Viewer);
     document.getElementById("tractor130Prev").addEventListener("click", () => selectTractor130Photo(tractor130PhotoIndex - 1));
     document.getElementById("tractor130Next").addEventListener("click", () => selectTractor130Photo(tractor130PhotoIndex + 1));
@@ -1365,6 +1398,14 @@
         paginas: [
           { src: "FICHA_TD904_01.jpg", alt: "Ficha técnica del LOVOL TD 904: página 1, portada y características" },
           { src: "FICHA_TD904_02.jpg", alt: "Ficha técnica del LOVOL TD 904: página 2, tabla de especificaciones" }
+        ]
+      },
+      "LOVOL TB 504": {
+        titulo: "Ficha técnica · TB 504",
+        pdf: "TB504.pdf",
+        paginas: [
+          { src: "FICHA_TB504_01.jpg", alt: "Ficha técnica del LOVOL TB 504: página 1, portada de la serie B y equipamiento" },
+          { src: "FICHA_TB504_02.jpg", alt: "Ficha técnica del LOVOL TB 504: página 2, características clave e información del producto" }
         ]
       }
     };
