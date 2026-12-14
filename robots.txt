@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /repuestos.html
+Disallow: /repuestos/
+
+Sitemap: https://lovolvenezuela.com/sitemap.xml
